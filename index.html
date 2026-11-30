@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anjali Bakehouse – Fresh bread, daily from 7 am</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Literata:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#F5F8F7; --surface:#FFFFFF; --ink:#16252A; --muted:#51656B;
+  --brand:#12343B; --accent:#F2B134; --berry:#A8325A; --line:#D5E0DE;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Literata",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--berry);outline-offset:3px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--head);line-height:1.1;color:var(--brand)}
+h2{font-size:clamp(1.75rem,4vw,2.5rem);margin-bottom:.5rem}
+.lede{color:var(--muted);max-width:52ch;margin-bottom:2rem}
+section{padding:4.5rem 0}
+
+/* Header */
+header{background:var(--brand);position:sticky;top:0;z-index:10}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4rem}
+.logo{font:800 1.25rem var(--head);color:#fff;text-decoration:none}
+nav ul{list-style:none;display:flex;gap:1.5rem;padding:0}
+nav a{font:500 1rem var(--head);color:#DCE9E7;text-decoration:none;padding:.5rem 0;border-bottom:2px solid transparent}
+nav a:hover{color:#fff;border-color:var(--accent)}
+.btn{display:inline-block;font:700 1rem var(--head);padding:.85rem 1.5rem;border-radius:.5rem;text-decoration:none;background:var(--accent);color:var(--brand)}
+.btn:hover{background:#FFC24D}
+.btn.small{padding:.55rem 1rem}
+
+/* Hero */
+.hero{background:var(--brand);color:#fff;padding:5rem 0 6rem}
+.hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:3rem;align-items:end}
+.hero h1{font-size:clamp(2.5rem,7vw,4.75rem);font-weight:800;color:#fff;letter-spacing:-.02em;margin-bottom:1.25rem}
+.hero p{color:#C9DAD7;max-width:44ch;margin-bottom:2rem}
+.hero .actions{display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap}
+.hero .actions a.text{color:#fff;font:500 1rem var(--head)}
+.today{background:var(--surface);color:var(--ink);border-radius:.75rem;padding:1.5rem;border-left:6px solid var(--accent)}
+.today h2{font-size:1.25rem;margin-bottom:.75rem}
+.today dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;font-size:.975rem}
+.today dt{color:var(--muted)}
+.today dd{font-weight:600;text-align:right}
+
+/* Menu */
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+.menu-grid h3{font-size:1.35rem;padding-bottom:.6rem;margin-bottom:.5rem;border-bottom:3px solid var(--accent)}
+.menu-grid ul{list-style:none;padding:0}
+.menu-grid li{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.menu-grid .name{font-weight:600}
+.menu-grid .note{display:block;font-size:.9rem;color:var(--muted);font-weight:400}
+.price{font:700 1rem var(--head);white-space:nowrap}
+.tag{font:700 .8rem var(--head);color:#fff;background:var(--berry);border-radius:99px;padding:.1rem .55rem;margin-left:.4rem;vertical-align:middle}
+
+/* Order steps (a true sequence, so numbered) */
+.order{background:var(--surface);border-block:1px solid var(--line)}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;counter-reset:s}
+.steps li{counter-increment:s;padding-top:1rem;border-top:4px solid var(--brand)}
+.steps li::before{content:counter(s);display:block;font:800 2.25rem var(--head);color:var(--berry)}
+.steps h3{font-size:1.2rem;margin:.25rem 0 .35rem}
+.order .btn{margin-top:2.5rem}
+
+/* Visit */
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.visit address{font-style:normal;margin-bottom:1rem}
+.hours{width:100%;border-collapse:collapse}
+.hours th,.hours td{text-align:left;padding:.65rem 0;border-bottom:1px solid var(--line);font-weight:400}
+.hours td{text-align:right;font-weight:600}
+
+footer{background:var(--brand);color:#C9DAD7;padding:2rem 0;font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+@media (max-width:800px){
+  nav ul{gap:1rem}
+  nav li.hide-sm{display:none}
+  .hero .wrap,.visit .wrap{grid-template-columns:1fr}
+  .menu-grid,.steps{grid-template-columns:1fr}
+  section{padding:3rem 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Anjali Bakehouse</a>
+    <nav aria-label="Main">
+      <ul>
+        <li class="hide-sm"><a href="#menu">Menu</a></li>
+        <li class="hide-sm"><a href="#order">How to order</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a class="btn small" href="#order">Order</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Fresh bread, out of the oven by 7 am.</h1>
+        <p>A neighbourhood bakery in Adyar. Everything is baked the same morning, with no preservatives.</p>
+        <div class="actions">
+          <a class="btn" href="#order">Order for pickup</a>
+          <a class="text" href="#menu">See today’s menu</a>
+        </div>
+      </div>
+      <aside class="today" aria-label="Today at the bakery">
+        <h2>Today</h2>
+        <dl>
+          <dt>Open</dt><dd>7:00 am – 9:00 pm</dd>
+          <dt>Bread ready</dt><dd>7:00 am</dd>
+          <dt>Cakes ready</dt><dd>11:00 am</dd>
+          <dt>Pickup orders</dt><dd>Until 6:00 pm</dd>
+        </dl>
+      </aside>
+    </div>
+  </div>
+
+  <section id="menu">
+    <div class="wrap">
+      <h2>Menu</h2>
+      <p class="lede">Prices include tax. Items sell out, so order ahead for the best pick.</p>
+      <div class="menu-grid">
+        <div>
+          <h3>Breads</h3>
+          <ul>
+            <li><span class="name">Sourdough loaf<span class="note">Slow-fermented, 600 g</span></span><span class="price">₹240</span></li>
+            <li><span class="name">Multigrain sandwich loaf<span class="note">Sliced, 400 g</span></span><span class="price">₹110</span></li>
+            <li><span class="name">Butter pav<span class="note">Pack of 6</span></span><span class="price">₹60</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Pastries</h3>
+          <ul>
+            <li><span class="name">Butter croissant<span class="tag">Popular</span></span><span class="price">₹95</span></li>
+            <li><span class="name">Almond danish</span><span class="price">₹120</span></li>
+            <li><span class="name">Mango tart<span class="note">Seasonal</span></span><span class="price">₹140</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Cakes</h3>
+          <ul>
+            <li><span class="name">Dark chocolate cake<span class="note">Half kg</span></span><span class="price">₹650</span></li>
+            <li><span class="name">Carrot walnut cake<span class="note">Half kg</span></span><span class="price">₹600</span></li>
+            <li><span class="name">Custom cake<span class="note">Order 2 days ahead</span></span><span class="price">From ₹900</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="order" class="order">
+    <div class="wrap">
+      <h2>How to order</h2>
+      <p class="lede">Pickup only. Your order is packed and waiting when you arrive.</p>
+      <ol class="steps">
+        <li><h3>Choose your items</h3><p>Pick from the menu above. Cakes need 2 days’ notice.</p></li>
+        <li><h3>Send your order</h3><p>Message us on WhatsApp with items and pickup time.</p></li>
+        <li><h3>Pick up and pay</h3><p>Pay by UPI or cash at the counter.</p></li>
+      </ol>
+      <a class="btn" href="https://wa.me/910000000000">Order on WhatsApp</a>
+    </div>
+  </section>
+
+  <section id="visit" class="visit">
+    <div class="wrap">
+      <div>
+        <h2>Visit us</h2>
+        <address>14, Lattice Bridge Road<br>Adyar, Chennai 600020</address>
+        <p class="lede">Two minutes from Adyar signal. Street parking is available.</p>
+        <a class="btn" href="https://maps.google.com/?q=Adyar+Chennai">Get directions</a>
+      </div>
+      <table class="hours">
+        <caption class="sr" style="position:absolute;left:-9999px">Opening hours</caption>
+        <tr><th scope="row">Monday – Friday</th><td>7:00 am – 9:00 pm</td></tr>
+        <tr><th scope="row">Saturday</th><td>7:00 am – 10:00 pm</td></tr>
+        <tr><th scope="row">Sunday</th><td>8:00 am – 8:00 pm</td></tr>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Anjali Bakehouse</span>
+    <span>hello@anjalibakehouse.example</span>
+  </div>
+</footer>
+
+</body>
+</html>
